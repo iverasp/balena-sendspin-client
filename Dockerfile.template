@@ -1,0 +1,16 @@
+FROM python:3.13-slim-bookworm
+
+RUN apt-get update && \
+    apt-get install -y \
+      alsa-utils \
+      pulseaudio-utils \
+      libasound2-plugins \
+      libportaudio2 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install sendspin
+
+COPY start.sh /usr/local/bin/start.sh
+RUN chmod +x /usr/local/bin/start.sh
+
+CMD ["/usr/local/bin/start.sh"]

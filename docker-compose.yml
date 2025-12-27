@@ -1,0 +1,22 @@
+version: "2.1"
+
+volumes:
+  pulse:
+
+services:
+  audio:
+    image: bh.cr/balenalabs/audio-aarch64
+    privileged: true
+    volumes:
+      - pulse:/run/pulse
+
+  sendspin:
+    build: .
+    depends_on:
+      - audio
+    network_mode: host
+    volumes:
+      - pulse:/run/pulse
+    environment:
+      - PULSE_SERVER=unix:/run/pulse/pulseaudio.socket
+    restart: unless-stopped
